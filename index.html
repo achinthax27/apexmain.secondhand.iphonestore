@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Apex Main Store</title>
+<style>
+body{
+  margin:0;
+  font-family:Arial;
+  background:black;
+  color:white;
+}
+button{
+  background:linear-gradient(135deg,#00eaff,#005eff);
+  border:none;
+  color:white;
+  padding:12px 20px;
+  border-radius:25px;
+  font-size:16px;
+  cursor:pointer;
+  margin:6px;
+}
+.hidden{display:none}
+.container{padding:15px;}
+.series-box{
+  border:1px solid #00eaff;
+  border-radius:18px;
+  padding:15px;
+  margin:20px 0;
+}
+.series-title{
+  text-align:center;
+  font-size:22px;
+  color:#00eaff;
+  margin-bottom:10px;
+}
+.phone-card{
+  background:#050b14;
+  padding:14px;
+  border-radius:14px;
+  margin:10px 0;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  font-size:18px;
+}
+input{
+  width:100%;
+  padding:12px;
+  margin:10px 0;
+  border-radius:12px;
+  border:none;
+  font-size:16px;
+}
+.bank{
+  background:#050b14;
+  padding:14px;
+  border-radius:14px;
+  margin-top:15px;
+  line-height:1.6;
+}
+.accessories{
+  background:#050b14;
+  border:2px solid #00eaff;
+  border-radius:12px;
+  padding:15px;
+  margin:15px 0;
+}
+.accessories h3{color:#00eaff;margin-bottom:10px;}
+.accessories ul{margin:0;padding-left:20px;list-style-type:disc;}
+</style>
+</head>
+<body>
+
+<!-- Splash -->
+<div id="splash" class="container">
+<h1>Apex Main Store</h1>
+<p>ලියාපදිංචි කරන ලද ආයතනයක Web පිටුවකි 🇱🇰</p>
+<button onclick="enterCustomer()">I’m Customer</button>
+</div>
+
+<!-- Customer Page -->
+<div id="customer" class="hidden container">
+
+<div class="accessories">
+<h3>📦 Phone එක සමග ඔබට ලැබෙන දෙවල්</h3>
+<ul>
+<li>🎧 Headphone</li>
+<li>🔌 Charger</li>
+<li>📄 2 Month Warranty Paper</li>
+</ul>
+</div>
+<p style="color:#00eaff;font-size:14px;">📍 Shop Location: Jaffna</p>
+
+<h2 style="color:#00eaff">📱 All iPhone Models</h2>
+
+<!-- iPhone Series 5 to 15 -->
+<div id="phonesContainer"></div>
+
+</div>
+
+<!-- Bank Page -->
+<div id="bank" class="hidden container">
+<h2 style="color:#00eaff">🏦 Bank Payment Only</h2>
+<p id="bankPhone"></p>
+<p style="color:#ff8080">❌ Cash on Delivery නැත – Bank Payment Only ❕</p>
+<button onclick="agree()">එකගයි</button>
+<p>🚚 2 Days Fast Delivery Available</p>
+<p style="font-size:14px">📍 Shop Location: Jaffna</p>
+</div>
+
+<!-- Customer Details -->
+<div id="details" class="hidden container">
+<h2 style="color:#00eaff">Customer Details</h2>
+<p id="finalPhone"></p>
+
+<input id="name" placeholder="සම්පූර්ණ නම">
+<input id="address" placeholder="ලිපිනය">
+<input id="phone" placeholder="දුරකථන අංකය">
+<input id="town" placeholder="ලගම Town එක">
+
+<div class="bank">
+<b>Bank Details</b><br>
+119020232107<br>
+Branch - Wirakatiya<br>
+Name - devi d.i.<br>
+HNB BANK
+</div>
+
+<button onclick="send()">Send Order via WhatsApp</button>
+</div>
+
+<script>
+// Phone Data
+const phoneData = [
+{series:"iPhone 5 Series", phones:[{name:"iPhone 5",price:4000},{name:"iPhone 5C",price:4500},{name:"iPhone 5S",price:5000}]},
+{series:"iPhone 6 Series", phones:[{name:"iPhone 6",price:6000},{name:"iPhone 6 Plus",price:7000},{name:"iPhone 6S",price:6500},{name:"iPhone 6S Plus",price:7500}]},
+{series:"iPhone 7 Series", phones:[{name:"iPhone 7",price:8000},{name:"iPhone 7 Plus",price:16000}]},
+{series:"iPhone 8 Series", phones:[{name:"iPhone 8",price:14000},{name:"iPhone 8 Plus",price:20000}]},
+{series:"iPhone X Series", phones:[{name:"iPhone X",price:30000},{name:"iPhone XR",price:34000},{name:"iPhone XS",price:36000},{name:"iPhone XS Max",price:40000}]},
+{series:"iPhone 11 Series", phones:[{name:"iPhone 11",price:36000},{name:"iPhone 11 Pro",price:44000},{name:"iPhone 11 Pro Max",price:52000}]},
+{series:"iPhone 12 Series", phones:[{name:"iPhone 12 Mini",price:55000},{name:"iPhone 12",price:60000},{name:"iPhone 12 Pro",price:67000},{name:"iPhone 12 Pro Max",price:70000}]},
+{series:"iPhone 13 Series", phones:[{name:"iPhone 13 Mini",price:72000},{name:"iPhone 13",price:77000},{name:"iPhone 13 Pro",price:82000},{name:"iPhone 13 Pro Max",price:92000}]},
+{series:"iPhone 14 Series", phones:[{name:"iPhone 14",price:110000},{name:"iPhone 14 Plus",price:120000},{name:"iPhone 14 Pro",price:134000},{name:"iPhone 14 Pro Max",price:150000}]},
+{series:"iPhone 15 Series", phones:[{name:"iPhone 15",price:160000},{name:"iPhone 15 Plus",price:170000},{name:"iPhone 15 Pro",price:180000},{name:"iPhone 15 Pro Max",price:188000}]}
+];
+
+// Render Phones
+const container=document.getElementById("phonesContainer");
+phoneData.forEach(s=>{
+  let div=document.createElement("div");
+  div.className="series-box";
+  div.innerHTML=`<div class="series-title">${s.series}</div>`;
+  s.phones.forEach(p=>{
+    let pc=document.createElement("div");
+    pc.className="phone-card";
+    pc.innerHTML=`${p.name} - Rs.${p.price} <button onclick="order('${p.name}')">Order</button>`;
+    div.appendChild(pc);
+  });
+  container.appendChild(div);
+});
+
+// Functions
+function enterCustomer(){
+  document.getElementById("splash").style.display="none";
+  document.getElementById("customer").style.display="block";
+}
+
+function order(phone){
+  document.getElementById("customer").style.display="none";
+  document.getElementById("bank").style.display="block";
+  document.getElementById("bankPhone").innerText="📱 "+phone;
+  sessionStorage.setItem("phone",phone);
+}
+
+function agree(){
+  document.getElementById("bank").style.display="none";
+  document.getElementById("details").style.display="block";
+  document.getElementById("finalPhone").innerText="📱 "+sessionStorage.getItem("phone");
+}
+
+function send(){
+  const msg=`Phone: ${sessionStorage.getItem("phone")}
+Name: ${name.value}
+Address: ${address.value}
+Phone: ${phone.value}
+Town: ${town.value}
+Bank: 119020232107 HNB Wirakatiya`;
+  window.location.href="https://wa.me/94763287027?text="+encodeURIComponent(msg);
+}
+</script>
+</body>
+</html>
